@@ -1,0 +1,33 @@
+* { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+body { 
+  margin: 0; 
+  background-color: #f0f2f5; 
+  font-size: 100%;
+}
+
+.app-container { 
+  max-width: 75rem;
+  margin: 0 auto; 
+  padding: 1.25rem;
+}
+
+header { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  border-bottom: 0.125rem solid #ccc; 
+  padding-bottom: 0.625rem; 
+  margin-bottom: 1.25rem; 
+}
+
+.btn-logout { 
+  background: #dc3545; 
+  color: white; 
+  border: none; 
+  padding: 0.625rem 0.9375rem; 
+  border-radius: 0.3125rem; 
+  cursor: pointer; 
+  font-weight: bold; 
+  font-size: 1rem;
+}

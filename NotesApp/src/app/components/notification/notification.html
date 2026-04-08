@@ -1,0 +1,23 @@
+@if (config) {
+  <div class="modal-overlay">
+    <div class="modal-box" [class]="config.type">
+      
+      <div class="modal-header">
+        @if (config.type === 'success') { <span class="icon">✅</span> }
+        @if (config.type === 'error') { <span class="icon">❌</span> }
+        @if (config.type === 'warning') { <span class="icon">⚠️</span> }
+        <h3>{{ config.title }}</h3>
+      </div>
+
+      <p class="modal-body">{{ config.message }}</p>
+
+      <div class="modal-actions">
+        <button class="btn btn-primary" (click)="confirm()">Aceptar</button>
+        @if (config.showCancel) {
+          <button class="btn btn-secondary" (click)="close()">Cancelar</button>
+        }
+      </div>
+
+    </div>
+  </div>
+}

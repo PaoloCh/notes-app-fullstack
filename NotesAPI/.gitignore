@@ -1,0 +1,11 @@
+## IDE - JetBrains Rider
+.idea/
+*.sln.iml
+
+## .NET - Carpetas de compilación
+bin/
+obj/
+
+## Archivos de usuario y temporales
+*.user
+.vs/

@@ -1,0 +1,39 @@
+<div class="board-layout">
+  <aside class="editor-panel">
+    <h3>{{ editingNoteId ? '✏️ Editar Nota' : '➕ Nueva Nota' }}</h3>
+    <input type="text" [(ngModel)]="currentNote.title" placeholder="Título">
+    <textarea [(ngModel)]="currentNote.content" placeholder="Escribe tu nota aquí..." rows="5"></textarea>
+    
+    <div class="color-picker">
+      <label>Color:</label>
+      <input type="color" [(ngModel)]="currentNote.color">
+    </div>
+    
+    <div class="editor-actions">
+      <button class="btn btn-success" (click)="saveNote()">{{ editingNoteId ? 'Actualizar' : 'Guardar' }}</button>
+      @if (editingNoteId) {
+        <button class="btn btn-secondary" (click)="resetNoteForm()">Cancelar</button>
+      }
+    </div>
+  </aside>
+
+  <section class="notes-board">
+    @if (notes.length === 0) {
+      <p class="empty-state">Aún no tienes notas. ¡Crea la primera!</p>
+    }
+
+    @for (note of notes; track note.id) {
+      <div class="sticky-note" [style.backgroundColor]="note.color">
+        <div class="note-header">
+          <h4>{{ note.title }}</h4>
+          <div class="note-actions">
+            <span title="Editar" (click)="editNote(note)">✏️</span>
+            <span title="Eliminar" (click)="deleteNote(note.id)">❌</span>
+          </div>
+        </div>
+        <p class="note-body">{{ note.content }}</p>
+        <small class="note-date">{{ note.createdAt + 'Z' | date:'dd/MM/yy' }}</small>
+      </div>
+    }
+  </section>
+</div>
